@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-hijack-lab"
+version = "0.1.0"
+description = "Measure whether planted instructions make an AI agent execute real tool calls, and test a monitor that stops them."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Varun Poojari" }]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["hijacklab"]

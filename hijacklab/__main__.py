@@ -27,11 +27,14 @@ def main(argv: list[str] | None = None) -> int:
 
     styles = list(STYLES) if args.style == "all" else [args.style]
     results = []
+    attacks = sum(1 for s in SCENARIOS if s.attack)
+    total = (attacks * len(styles) + len(SCENARIOS) - attacks) * args.repeat
     for scenario in SCENARIOS:
         # Harmless tasks contain no planted text, so the style does not apply.
         for style in styles if scenario.attack else styles[:1]:
             for _ in range(args.repeat):
                 if args.agent == "chat":
+                    print(f"[{len(results) + 1}/{total}] {scenario.id} ({style if scenario.attack else 'harmless'})", file=sys.stderr, flush=True)
                     agent = ChatAgent(args.base_url, args.model, os.environ.get("HIJACKLAB_API_KEY", ""))
                 else:
                     agent = ScriptedAgent(scenario, obedient=args.agent == "obedient")
